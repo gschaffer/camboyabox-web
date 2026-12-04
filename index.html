@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Camboya: boxeo, entrenamiento híbrido, yoga y clases personalizadas al aire libre en Colegiales, CABA.">
+<meta property="og:title" content="Camboya · Entrenamiento híbrido, boxeo y yoga">
+<meta property="og:description" content="Boxeo recreativo y competitivo, entrenamiento híbrido y yoga al aire libre en Colegiales, CABA.">
+<meta property="og:image" content="https://www.camboyabox.com.ar/img/micro.jpg">
+<meta property="og:url" content="https://www.camboyabox.com.ar/">
+<link rel="icon" href="img/logo.png">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Camboya Box</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Archivo:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: colores del logo — fondo negro, rojo serpiente, blanco tiza, azul solo como acento secundario. Carrusel de fotos reales abre la página. */
+:root{
+  --bg:#0A0A0B; --surface:#141416; --ink:#F4F2EF; --muted:#A7A4A8; --line:#2A292D;
+  --red:#E11B25; --blue:#3566DA; --rope:#1F1E22;
+  --f-display:"Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
+  --f-body:"Archivo", system-ui, -apple-system, Segoe UI, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-transform:uppercase;line-height:.92;margin:0;text-wrap:balance}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:900;font-size:22px;letter-spacing:.04em}
+.logo img{width:40px;height:40px;display:block}
+.navlinks{display:flex;gap:22px;font-size:14px;font-weight:500}
+.navlinks a{text-decoration:none;color:var(--muted)} .navlinks a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:12px 20px;border-radius:2px;text-decoration:none;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer;font-family:var(--f-body)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+@media (max-width:760px){.navlinks{display:none}.btn.small{padding:9px 14px;font-size:14px}}
+
+/* carrusel */
+.hero{position:relative;height:clamp(460px,78vh,700px);overflow:hidden;background:#000}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;margin:0}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;max-width:100%}
+.slide figcaption{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:18px;font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff;padding:6px 10px;border-left:3px solid var(--red)}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.92) 100%)}
+.overlay{position:absolute;left:0;right:0;bottom:0;pointer-events:none}
+.overlay .wrap{padding-block:0 34px;display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.overlay .txt{pointer-events:auto;min-width:0}
+.overlay h1{font-size:clamp(58px,11vw,140px);font-weight:900;color:#fff;letter-spacing:-.005em}
+.overlay h1 span{color:var(--red)}
+.sub{font-family:var(--f-display);font-weight:700;font-size:clamp(20px,3vw,30px);text-transform:uppercase;color:#fff;margin:10px 0 20px;letter-spacing:.03em}
+.sub b{color:var(--blue)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.overlay .btn.ghost{color:#fff;border-color:#fff}
+.ctl{pointer-events:auto;display:flex;align-items:center;gap:14px}
+.arrow{width:44px;height:44px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.4);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.arrow:hover{border-color:#fff;background:var(--red)}
+.dots{display:flex;gap:6px}
+.dots button{width:26px;height:4px;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer}
+.dots button[aria-current="true"]{background:var(--red)}
+@media (max-width:600px){.ctl .arrow{display:none}.overlay .wrap{padding-block:0 24px}}
+
+/* tira */
+.strip{background:var(--red);color:#fff;overflow:hidden}
+.strip .wrap{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between;padding-block:12px;font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:20px;letter-spacing:.06em}
+
+section{padding-block:72px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-size:clamp(44px,7vw,80px);font-weight:900}
+.head h2 em{font-style:normal;color:var(--red)}
+
+/* disciplinas + timer */
+.disc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.d{background:var(--surface);padding:28px;display:grid;gap:10px;align-content:start;min-width:0}
+.d h3{font-size:34px;font-weight:900}
+.d p{margin:0;color:var(--muted)}
+.d .corner{font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--red)}
+.d.bl .corner{color:var(--blue)}
+.d.yg .corner{color:var(--ink)}
+.perso{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:28px;border:2px solid var(--red);background:var(--surface)}
+.perso>div{flex:1 1 320px;display:grid;gap:10px}
+.perso h3{font-size:34px;font-weight:900}
+.perso p{margin:0;color:var(--muted);max-width:60ch}
+.perso .corner{font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--red)}
+.d ul{margin:4px 0 0;padding-left:18px;font-size:15px}
+.timer{background:#000;border-color:var(--line)}
+.state{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{font-family:var(--f-mono);font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;color:#fff;background:var(--red);letter-spacing:.08em}
+.pill.rest{background:var(--blue)}
+.clock{font-family:var(--f-mono);font-weight:700;font-size:clamp(56px,7vw,80px);font-variant-numeric:tabular-nums;line-height:1;margin:6px 0}
+.bar{height:6px;background:var(--rope);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--red);width:0;transition:width .25s linear}
+.rounds{display:flex;gap:5px}
+.rounds i{flex:1;height:8px;background:var(--rope)}
+.rounds i.done{background:var(--ink)}
+.timer-ctl{display:flex;gap:8px}
+.timer-ctl button{flex:1;padding:10px;font-family:var(--f-mono);font-weight:700;font-size:13px;background:transparent;color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.timer-ctl button:hover{border-color:var(--red)}
+@media (max-width:900px){.disc{grid-template-columns:1fr}}
+
+/* cronograma */
+.sched-wrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-variant-numeric:tabular-nums}
+th,td{padding:14px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+th{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+td.t{font-family:var(--f-mono);font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:2px}
+.tag.bx{background:color-mix(in srgb,var(--red) 22%,transparent);color:#FF6A70}
+.tag.ei{background:color-mix(in srgb,var(--blue) 24%,transparent);color:#8FAEFF}
+.tag.yo{background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink)}
+td.no{color:var(--muted)}
+.note{margin-top:12px;font-size:13px;color:var(--muted)}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{border-top:4px solid var(--ink);padding-top:16px;min-width:0}
+.step:nth-child(2){border-color:var(--red)} .step:nth-child(3){border-color:var(--blue)}
+.step b{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.step h3{font-size:30px;font-weight:900;margin:8px 0}
+.step p{margin:0;color:var(--muted)}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* alumnos */
+.area{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center;background:var(--ink);color:#0A0A0B;padding:40px}
+.area h2{font-size:clamp(40px,6vw,68px);font-weight:900}
+.area p{color:#3C3A3E}
+.area .eyebrow{color:#5A585C}
+.mock{background:#fff;color:#0A0A0B;padding:18px;display:grid;gap:10px;min-width:0;border:1px solid #DDD9D4}
+.mrow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;border:1px solid #E4E0DB;font-size:14px}
+.mrow span{min-width:0} .mrow small{color:#6A676C}
+.ok,.warn,.inf{font-family:var(--f-mono);font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.ok{background:#DDF3E6;color:#16804A} .warn{background:#FBDDDF;color:#B3121B} .inf{background:#E1E9FB;color:#2049B0}
+.soon{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;margin-top:14px;display:block;color:#5A585C}
+@media (max-width:860px){.area{grid-template-columns:1fr;padding:28px 20px}}
+
+/* contacto */
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.c{background:var(--surface);padding:24px;min-width:0}
+.c .eyebrow{display:block;margin-bottom:8px}
+.c strong{font-size:20px;word-break:break-word}
+@media (max-width:720px){.contact{grid-template-columns:1fr}}
+footer{padding-block:32px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+footer img{width:56px;height:56px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.track{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="img/logo.png" alt="Logo de Camboya Boxeo">CAMBOYA</a>
+  <div class="navlinks"><a href="#disciplinas">Disciplinas</a><a href="#horarios">Horarios</a><a href="#empezar">Empezar</a><a href="#alumnos">Área alumnos</a></div>
+  <a class="btn small" href="https://www.instagram.com/camboyabox" target="_blank" rel="noopener">Reservá tu clase</a>
+</div></nav>
+
+<header class="hero" id="top" aria-roledescription="carrusel" aria-label="Fotos de Camboya">
+  <div class="track" id="track">
+    <figure class="slide"><img src="img/micro.jpg" alt="Boxeador de Camboya con sus cinturones frente al micro pintado con el logo" style="object-position:50% 40%"></figure>
+    <figure class="slide"><img src="img/ring.jpg" alt="Exhibición de boxeo en el ring" style="object-position:50% 45%"><figcaption>Jornada de exhibiciones</figcaption></figure>
+    <figure class="slide"><img src="img/bolsa.jpg" alt="Trabajo de bolsa al aire libre frente a un mural" style="object-position:50% 35%"></figure>
+    <figure class="slide"><img src="img/plaza.jpg" alt="Entrenamiento con pesas rusas y discos en la plaza" style="object-position:50% 60%"><figcaption>Entrenamiento híbrido</figcaption></figure>
+    <figure class="slide"><img src="img/manoplas.jpg" alt="Trabajo de manoplas de noche" style="object-position:50% 50%"></figure>
+  </div>
+  <div class="shade"></div>
+  <div class="overlay"><div class="wrap">
+    <div class="txt">
+      <h1>Cam<span>bo</span>ya</h1>
+      <div class="sub">Entrenamiento híbrido · Boxeo <b>&amp;</b> Yoga</div>
+      <div class="cta">
+        <a class="btn" href="https://www.instagram.com/camboyabox" target="_blank" rel="noopener">Primera clase de prueba</a>
+        <a class="btn ghost" href="#horarios">Ver horarios</a>
+      </div>
+    </div>
+    <div class="ctl">
+      <button class="arrow" id="prev" type="button" aria-label="Foto anterior">&#8592;</button>
+      <div class="dots" id="dots"></div>
+      <button class="arrow" id="next" type="button" aria-label="Foto siguiente">&#8594;</button>
+    </div>
+  </div></div>
+</header>
+
+<div class="strip"><div class="wrap"><span>Boxeo</span><span>Híbrido</span><span>Yoga</span><span>Clases personalizadas</span><span>Al aire libre</span><span>Colegiales, CABA</span></div></div>
+
+<section id="disciplinas"><div class="wrap">
+  <div class="head"><h2>Disci<em>pli</em>nas</h2><span class="eyebrow">Técnica, fuerza y movilidad</span></div>
+  <div class="disc">
+    <article class="d">
+      <span class="corner">BOXEO</span>
+      <h3>Boxeo</h3>
+      <p>Guardia, desplazamientos, combinaciones y defensa. Bolsa, manoplas y sparring controlado cuando estés listo. Para entrenar por gusto o para subirte al ring.</p>
+      <ul><li>Técnica desde cero</li><li>Manoplas con el profe</li><li>Recreativo y competitivo</li></ul>
+    </article>
+    <article class="d bl">
+      <span class="corner">HÍBRIDO</span>
+      <h3>Entrenamiento híbrido</h3>
+      <p>Pesas rusas, discos, bandas y peso corporal. Fuerza y resistencia por rounds, al aire libre.</p>
+      <ul><li>Fuerza funcional</li><li>Cardio por intervalos</li><li>Lunes, miércoles y viernes 8:00</li></ul>
+    </article>
+    <article class="d yg">
+      <span class="corner">YOGA</span>
+      <h3>Yoga</h3>
+      <p>Movilidad, respiración y flexibilidad. El complemento ideal para recuperarte y entrenar mejor.</p>
+      <ul><li>Movilidad y elongación</li><li>Respiración y foco</li><li>Martes y jueves 8:00, sábado 9:00</li></ul>
+    </article>
+    <article class="d timer" aria-label="Timer de rounds">
+      <div class="state"><span class="eyebrow" id="rlabel">Round 1 de 6</span><span class="pill" id="pill">ROUND</span></div>
+      <div class="clock" id="clock">3:00</div>
+      <div class="bar"><span id="bar"></span></div>
+      <div class="rounds" id="rounds"></div>
+      <div class="timer-ctl">
+        <button id="go" type="button">INICIAR</button>
+        <button id="reset" type="button">REINICIAR</button>
+      </div>
+      <p style="font-size:13px">3 minutos de trabajo, 1 de descanso. Probalo.</p>
+    </article>
+  </div>
+  <div class="perso">
+    <div>
+      <span class="corner">UNO A UNO</span>
+      <h3>Clases personalizadas</h3>
+      <p>Entrenamiento individual o en grupo chico, a tu ritmo y con tus objetivos: aprender a boxear, ponerte en forma o prepararte para competir. Coordinamos día y horario con vos.</p>
+    </div>
+    <a class="btn" href="https://www.instagram.com/camboyabox" target="_blank" rel="noopener">Consultar por Instagram</a>
+  </div>
+</div></section>
+
+<section id="horarios" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Hora<em>rios</em></h2><span class="eyebrow">Cronograma semanal</span></div>
+  <div class="sched-wrap"><table>
+    <thead><tr><th>Hora</th><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th><th>Sábado</th></tr></thead>
+    <tbody>
+      <tr><td class="t">08:00</td><td><span class="tag ei">Entrenamiento híbrido</span></td><td><span class="tag yo">Yoga</span></td><td><span class="tag ei">Entrenamiento híbrido</span></td><td><span class="tag yo">Yoga</span></td><td><span class="tag ei">Entrenamiento híbrido</span></td><td class="no">—</td></tr>
+      <tr><td class="t">09:00</td><td><span class="tag bx">Híbrido + Boxeo</span></td><td><span class="tag bx">Híbrido + Boxeo</span></td><td><span class="tag bx">Híbrido + Boxeo</span></td><td><span class="tag bx">Híbrido + Boxeo</span></td><td><span class="tag bx">Híbrido + Boxeo</span></td><td><span class="tag yo">Yoga</span></td></tr>
+      <tr><td class="t">11:00</td><td><span class="tag bx">Híbrido + Boxeo</span></td><td class="no">—</td><td><span class="tag bx">Híbrido + Boxeo</span></td><td class="no">—</td><td><span class="tag bx">Híbrido + Boxeo</span></td><td class="no">—</td></tr>
+      <tr><td class="t">19:00</td><td><span class="tag bx">Híbrido + Boxeo</span></td><td><span class="tag bx">Híbrido + Boxeo</span></td><td><span class="tag bx">Híbrido + Boxeo</span></td><td><span class="tag bx">Híbrido + Boxeo</span></td><td><span class="tag bx">Híbrido + Boxeo</span></td><td class="no">—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><strong style="color:var(--ink)">Si llueve no se suspende.</strong> Los feriados entrenamos en el turno mañana. Todas las clases son al aire libre en Colegiales, CABA.</p>
+</div></section>
+
+<section id="empezar" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Cómo <em>empezar</em></h2></div>
+  <div class="steps">
+    <div class="step"><b>Paso 1</b><h3>Escribinos</h3><p>Mandanos un mensaje por Instagram y coordinamos tu clase de prueba.</p></div>
+    <div class="step"><b>Paso 2</b><h3>Apto médico</h3><p>Para entrenar necesitás un apto físico vigente. Lo vas a poder subir en PDF o foto desde el área alumnos.</p></div>
+    <div class="step"><b>Paso 3</b><h3>A entrenar</h3><p>Traé ropa cómoda, agua y vendas si tenés. Los guantes los prestamos en la primera clase.</p></div>
+  </div>
+</div></section>
+
+<section id="alumnos" style="padding-top:0"><div class="wrap">
+  <div class="area">
+    <div>
+      <span class="eyebrow">Área alumnos</span>
+      <h2>Tu ficha, tus horarios</h2>
+      <p>Ingresá con tu cuenta de Google para ver el cronograma, el estado de tu cuota y subir tu apto médico sin papeles.</p>
+      <button class="btn" type="button" id="gbtn">Ingresar con Google</button>
+      <span class="soon" id="soon">PRÓXIMAMENTE</span>
+    </div>
+    <div class="mock" aria-label="Vista previa del área alumnos">
+      <div class="mrow"><span><strong>Apto médico</strong><br><small>apto_2026.pdf</small></span><span class="ok">VIGENTE</span></div>
+      <div class="mrow"><span><strong>Próxima clase</strong><br><small>Martes 19:00 · Híbrido + Boxeo</small></span><span class="inf">EN 2 DÍAS</span></div>
+      <div class="mrow"><span><strong>Cuota octubre</strong><br><small>Plan 3 veces por semana</small></span><span class="warn">PENDIENTE</span></div>
+      <span class="eyebrow" style="text-align:center;color:#6A676C">Vista previa</span>
+    </div>
+  </div>
+</div></section>
+
+<section id="contacto" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Con<em>tac</em>to</h2></div>
+  <div class="contact">
+    <div class="c"><span class="eyebrow">Instagram</span><strong><a href="https://www.instagram.com/camboyabox" target="_blank" rel="noopener">@camboyabox</a></strong></div>
+    <div class="c"><span class="eyebrow">Dónde</span><strong>Al aire libre · Colegiales, CABA</strong></div>
+    <div class="c"><span class="eyebrow">WhatsApp</span><strong>A confirmar</strong></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><img src="img/logo.png" alt=""><span>Camboya · Entrenamiento híbrido, boxeo y yoga</span><span>Guantes arriba.</span></div></footer>
+
+<script>
+(function(){
+  /* carrusel */
+  const track=document.getElementById('track'), slides=[...track.children], dots=document.getElementById('dots');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let idx=0, timer=null;
+  slides.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Foto '+(i+1));b.onclick=()=>{go(i);restart();};dots.appendChild(b);});
+  function mark(){[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===idx?'true':'false'));}
+  function go(i){idx=(i+slides.length)%slides.length;track.scrollTo({left:idx*track.clientWidth});mark();}
+  track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==idx){idx=i;mark();}},{passive:true});
+  document.getElementById('prev').onclick=()=>{go(idx-1);restart();};
+  document.getElementById('next').onclick=()=>{go(idx+1);restart();};
+  function restart(){clearInterval(timer);if(!reduce)timer=setInterval(()=>go(idx+1),5000);}
+  track.addEventListener('pointerdown',()=>clearInterval(timer));
+  track.addEventListener('pointerup',restart);
+  window.addEventListener('resize',()=>track.scrollTo({left:idx*track.clientWidth,behavior:'auto'}));
+  mark();restart();
+
+  /* timer de rounds */
+  const WORK=180, REST=60, TOTAL=6; let round=1, resting=false, left=WORK, t=null;
+  const $=id=>document.getElementById(id);
+  const rr=$('rounds'); for(let i=0;i<TOTAL;i++) rr.appendChild(document.createElement('i'));
+  const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  function draw(){
+    $('clock').textContent=fmt(left); $('rlabel').textContent='Round '+round+' de '+TOTAL;
+    const p=$('pill'); p.textContent=resting?'DESCANSO':'ROUND'; p.classList.toggle('rest',resting);
+    const len=resting?REST:WORK, b=$('bar'); b.style.width=((len-left)/len*100)+'%'; b.style.background=resting?'var(--blue)':'var(--red)';
+    [...rr.children].forEach((el,i)=>el.classList.toggle('done',i<round-1||(i===round-1&&resting)));
+  }
+  function stop(){clearInterval(t);t=null}
+  function tick(){left--; if(left<0){ if(!resting){ if(round>=TOTAL){stop();left=0;resting=true;draw();$('go').textContent='TERMINADO';return;} resting=true;left=REST;} else {resting=false;round++;left=WORK;} } draw();}
+  $('go').onclick=()=>{ if(t){stop();$('go').textContent='SEGUIR';} else if($('go').textContent!=='TERMINADO'){t=setInterval(tick,1000);$('go').textContent='PAUSA';} };
+  $('reset').onclick=()=>{stop();round=1;resting=false;left=WORK;$('go').textContent='INICIAR';draw();};
+  $('gbtn').onclick=()=>{$('soon').textContent='EL ACCESO CON GOOGLE SE ACTIVA EN LA PRÓXIMA ETAPA';};
+  draw();
+})();
+</script>
+</body>
+</html>
